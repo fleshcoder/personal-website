@@ -1,9 +1,57 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+
+const posts = await getCollection('blog', ({ data }) => {
+  return import.meta.env.PROD ? data.draft !== true : true;
+});
+
+const recentPosts = posts
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5);
 ---
 
 <BaseLayout title="首頁" description="Dida 的個人 Blog，寫一些關於技術與生活的文字。">
-  <main class="flex-1 flex items-center justify-center">
-    <p>Coming soon...</p>
+  <main class="flex-1 w-full max-w-2xl mx-auto px-6 py-12">
+    <!-- Intro -->
+    <section class="text-center py-12">
+      <h1 class="text-3xl font-bold mb-3">Hi, 我是 Dida</h1>
+      <p style="color: var(--color-text-secondary);">
+        寫一些關於技術與生活的文字
+      </p>
+    </section>
+
+    <!-- Recent Posts -->
+    <section>
+      <h2
+        class="text-sm uppercase tracking-widest mb-6"
+        style="color: var(--color-text-secondary);"
+      >
+        最新文章
+      </h2>
+      <div class="flex flex-col gap-4">
+        {recentPosts.map((post) => (
+          <PostCard
+            title={post.data.title}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+            category={post.data.category}
+            slug={post.id}
+          />
+        ))}
+      </div>
+      {posts.length > 5 && (
+        <div class="text-center mt-8">
+          <a
+            href="/blog"
+            class="text-sm no-underline px-4 py-2 rounded-lg transition-colors"
+            style="background-color: var(--color-bg-card); color: var(--color-text-secondary);"
+          >
+            查看所有文章 →
+          </a>
+        </div>
+      )}
+    </section>
   </main>
 </BaseLayout>
