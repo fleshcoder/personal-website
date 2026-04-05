@@ -1,0 +1,39 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  category: string;
+  slug: string;
+}
+
+const { title, description, pubDate, category, slug } = Astro.props;
+
+const formattedDate = pubDate.toLocaleDateString('zh-TW', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<a href={`/blog/${slug}`} class="block no-underline group">
+  <article
+    class="p-5 rounded-lg transition-colors"
+    style="background-color: var(--color-bg-card); border-left: 3px solid var(--color-accent);"
+  >
+    <h3
+      class="text-lg font-semibold mb-1 group-hover:underline"
+      style="color: var(--color-text-primary);"
+    >
+      {title}
+    </h3>
+    <p class="text-sm mb-2" style="color: var(--color-text-secondary);">
+      {description}
+    </p>
+    <div class="text-xs" style="color: var(--color-text-secondary);">
+      <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+      <span> · </span>
+      <span style="color: var(--color-accent);">{category}</span>
+    </div>
+  </article>
+</a>
