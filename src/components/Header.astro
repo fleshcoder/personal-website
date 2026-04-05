@@ -11,15 +11,15 @@ const currentPath = Astro.url.pathname;
 ---
 
 <header class="w-full" style="border-bottom: 1px solid var(--color-border);">
-  <nav class="max-w-2xl mx-auto px-6 py-4 flex items-center justify-between">
+  <nav class="max-w-2xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between">
     <a href="/" class="text-lg font-bold no-underline" style="color: var(--color-text-primary);">
       Dida's Blog
     </a>
-    <div class="flex items-center gap-6">
+    <div class="flex items-center gap-3 sm:gap-6">
       {navLinks.map(({ href, label }) => (
         <a
           href={href}
-          class="text-sm no-underline transition-colors"
+          class="text-xs sm:text-sm no-underline transition-colors"
           style={currentPath.startsWith(href)
             ? `color: var(--color-accent);`
             : `color: var(--color-text-secondary);`}
