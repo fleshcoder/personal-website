@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://example.com', // Replace with actual domain
+  site: 'https://didahsu.com',
   output: 'static',
   integrations: [sitemap()],
   vite: {
